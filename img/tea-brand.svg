@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="品牌識別：茶飲品牌">
+  <rect width="400" height="300" fill="#2443a3"/>
+  <rect x="34" y="34" width="200" height="232" rx="6" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="4"/>
+  <circle cx="134" cy="128" r="58" fill="#f6c945" stroke="#1b1b1b" stroke-width="4"/>
+  <path d="M104 150 Q104 96 162 92 Q164 150 104 150Z" fill="#2443a3" stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M104 150 Q126 124 148 106" stroke="#fbf7ee" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+  <rect x="76" y="206" width="116" height="14" rx="3" fill="#1b1b1b"/>
+  <rect x="96" y="230" width="76" height="8" rx="3" fill="#1b1b1b" opacity=".4"/>
+  <g stroke="#1b1b1b" stroke-width="4">
+    <circle cx="300" cy="78" r="34" fill="#e5533d"/>
+    <circle cx="300" cy="152" r="34" fill="#f6c945"/>
+    <circle cx="300" cy="226" r="34" fill="#c8d4ef"/>
+  </g>
+</svg>

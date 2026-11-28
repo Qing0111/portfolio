@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="網頁視覺：音樂祭活動頁">
+  <rect width="400" height="300" fill="#f6c945"/>
+  <rect x="96" y="22" width="208" height="256" rx="18" fill="#fbf7ee" stroke="#1b1b1b" stroke-width="4"/>
+  <rect x="110" y="44" width="180" height="130" rx="6" fill="#e5533d" stroke="#1b1b1b" stroke-width="3"/>
+  <g stroke="#fbf7ee" stroke-width="6" stroke-linecap="round" opacity=".9">
+    <path d="M200 140 L200 70"/><path d="M200 140 L150 84"/><path d="M200 140 L250 84"/><path d="M200 140 L128 120"/><path d="M200 140 L272 120"/>
+  </g>
+  <path d="M140 174 A60 60 0 0 1 260 174Z" fill="#f6c945" stroke="#1b1b1b" stroke-width="3"/>
+  <rect x="120" y="190" width="130" height="16" rx="3" fill="#2443a3"/>
+  <rect x="120" y="214" width="96" height="8" rx="3" fill="#1b1b1b" opacity=".35"/>
+  <rect x="120" y="238" width="160" height="26" rx="13" fill="#2443a3" stroke="#1b1b1b" stroke-width="3"/>
+  <path d="M40 90 v60 M40 150 a12 10 0 1 1 -1 0" stroke="#1b1b1b" stroke-width="5" fill="#1b1b1b"/>
+  <path d="M340 70 v60 l20 -8" stroke="#1b1b1b" stroke-width="5" fill="none"/>
+  <ellipse cx="330" cy="132" rx="12" ry="10" fill="#1b1b1b"/>
+</svg>
