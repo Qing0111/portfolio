@@ -425,20 +425,25 @@
     <p>© <span id="year"></span> 林小禾 Lin Xiao-He</p>
   </footer>
 
+  <script src="js/logic.js"></script>
   <script>
     // ★ 改成你的收件信箱
     const MY_EMAIL = 'your-name@example.com';
 
-    // 作品篩選：點了只顯示那一類
+    // 作品篩選：點了只顯示那一類（篩選邏輯在 js/logic.js 的 filter_works）
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.card');
+    const works = Array.from(document.querySelectorAll('.card'), (card) => ({
+      title: card.querySelector('h3').textContent,
+      category: card.dataset.category,
+      card,
+    }));
 
     filterButtons.forEach((button) => {
       button.addEventListener('click', () => {
-        const filter = button.dataset.filter;
         filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
-        cards.forEach((card) => {
-          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        const shown = new Set(filter_works(works, button.dataset.filter));
+        works.forEach((work) => {
+          work.card.hidden = !shown.has(work);
         });
       });
     });
@@ -454,13 +459,15 @@
       const email = fields['email'].value.trim();
       const message = fields['message'].value.trim();
 
-      if (!name || !email || !message) {
-        status.textContent = '請把名字、Email 和想說的話都填上喔。';
-        return;
-      }
-      if (!fields['email'].checkValidity()) {
-        status.textContent = 'Email 格式好像不太對，再檢查一下。';
-        fields['email'].focus();
+      // 檢查邏輯在 js/logic.js 的 validate_contact
+      const errors = validate_contact({ name, email, message });
+      ['name', 'email', 'message'].forEach((field) => {
+        const has_error = errors.some((e) => e.field === field);
+        fields[field].setAttribute('aria-invalid', String(has_error));
+      });
+      if (errors.length > 0) {
+        status.textContent = errors.map((e) => e.message).join(' ');
+        fields[errors[0].field].focus();
         return;
       }
 
