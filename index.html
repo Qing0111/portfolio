@@ -515,6 +515,7 @@
   </div>
 </dialog>
 
+<script src="js/logic.js"></script>
 <script>
   // ★ 改成你自己的信箱：表單送出時會開啟郵件程式，寄到這個地址
   const MY_EMAIL = 'hello@example.com';
@@ -526,23 +527,29 @@
   const cards = document.querySelectorAll('.card');
   const count = document.getElementById('workCount');
 
+  // 把卡片整理成 {title, category} 陣列，交給 filter_works（js/logic.js）篩選
+  const works = Array.from(cards, card => ({
+    title: card.querySelector('h3').textContent,
+    category: card.dataset.cat,
+    card
+  }));
+
   buttons.forEach(btn => {
     btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
       buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-      let shown = 0;
+      const shownWorks = filter_works(works, btn.dataset.filter);
+      const shownCards = new Set(shownWorks.map(w => w.card));
       cards.forEach(card => {
-        const match = f === 'all' || card.dataset.cat === f;
+        const match = shownCards.has(card);
         card.hidden = !match;
         if (match) {
-          shown++;
           // 重新觸發進場動畫
           card.style.animation = 'none';
           card.offsetHeight;
           card.style.animation = '';
         }
       });
-      count.textContent = String(shown).padStart(2, '0');
+      count.textContent = String(shownWorks.length).padStart(2, '0');
     });
   });
 
@@ -601,14 +608,11 @@
     const email = f.email.value.trim();
     const message = f.message.value.trim();
 
-    if (!name || !email || !message) {
-      msg.textContent = '三個欄位都要填喔！';
-      (!name ? f.name : !email ? f.email : f.message).focus();
-      return;
-    }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      msg.textContent = 'Email 格式好像不太對。';
-      f.email.focus();
+    // 檢查交給 validate_contact（js/logic.js）
+    const errors = validate_contact({ name, email, message });
+    if (errors.length) {
+      msg.textContent = errors.map(err => err.message).join(' ');
+      f[errors[0].field].focus();
       return;
     }
 
