@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="品牌設計：麥田烘焙坊標誌">
+  <rect width="400" height="300" fill="#24408e"/>
+  <circle cx="200" cy="130" r="78" fill="#faf6ec"/>
+  <circle cx="200" cy="130" r="66" fill="none" stroke="#24408e" stroke-width="3" stroke-dasharray="6 6"/>
+  <g fill="#e3a94a">
+    <line x1="200" y1="175" x2="200" y2="85" stroke="#b07a2a" stroke-width="5"/>
+    <ellipse cx="190" cy="100" rx="8" ry="14" transform="rotate(-25 190 100)"/>
+    <ellipse cx="210" cy="100" rx="8" ry="14" transform="rotate(25 210 100)"/>
+    <ellipse cx="190" cy="122" rx="8" ry="14" transform="rotate(-25 190 122)"/>
+    <ellipse cx="210" cy="122" rx="8" ry="14" transform="rotate(25 210 122)"/>
+    <ellipse cx="190" cy="144" rx="8" ry="14" transform="rotate(-25 190 144)"/>
+    <ellipse cx="210" cy="144" rx="8" ry="14" transform="rotate(25 210 144)"/>
+    <ellipse cx="200" cy="82" rx="7" ry="13"/>
+  </g>
+  <rect x="120" y="232" width="160" height="10" rx="5" fill="#faf6ec"/>
+  <rect x="150" y="252" width="100" height="8" rx="4" fill="#9fb6e6"/>
+</svg>

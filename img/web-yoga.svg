@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="網頁設計：晨光瑜珈手機預約頁">
+  <rect width="400" height="300" fill="#24408e"/>
+  <rect x="140" y="22" width="120" height="256" rx="18" fill="#faf6ec"/>
+  <rect x="180" y="32" width="40" height="6" rx="3" fill="#24408e"/>
+  <rect x="152" y="50" width="96" height="78" rx="8" fill="#cfdcf5"/>
+  <circle cx="200" cy="80" r="16" fill="#f6d77a"/>
+  <path d="M160 122 Q200 96 240 122" fill="none" stroke="#5b7fd1" stroke-width="5"/>
+  <rect x="152" y="140" width="70" height="10" rx="5" fill="#24408e"/>
+  <rect x="152" y="158" width="96" height="6" rx="3" fill="#9fb6e6"/>
+  <rect x="152" y="170" width="80" height="6" rx="3" fill="#9fb6e6"/>
+  <g fill="#e6eefb" stroke="#24408e" stroke-width="2">
+    <rect x="152" y="188" width="28" height="24" rx="5"/>
+    <rect x="186" y="188" width="28" height="24" rx="5" fill="#24408e"/>
+    <rect x="220" y="188" width="28" height="24" rx="5"/>
+  </g>
+  <rect x="152" y="230" width="96" height="28" rx="14" fill="#24408e"/>
+  <rect x="180" y="241" width="40" height="6" rx="3" fill="#faf6ec"/>
+</svg>

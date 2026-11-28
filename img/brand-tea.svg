@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="品牌設計：山嵐茶飲包裝">
+  <rect width="400" height="300" fill="#e6eefb"/>
+  <rect x="70" y="60" width="110" height="190" rx="10" fill="#24408e"/>
+  <path d="M82 180 L112 140 L132 165 L150 145 L168 180 Z" fill="#9fb6e6"/>
+  <circle cx="150" cy="105" r="12" fill="#faf6ec"/>
+  <rect x="90" y="200" width="70" height="8" rx="4" fill="#faf6ec"/>
+  <rect x="100" y="218" width="50" height="6" rx="3" fill="#9fb6e6"/>
+  <path d="M220 120 L320 120 L310 245 Q270 258 230 245 Z" fill="#faf6ec" stroke="#24408e" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M227 170 L313 170" stroke="#5b7fd1" stroke-width="18"/>
+  <path d="M248 100 Q258 85 248 70 M272 100 Q282 85 272 70 M296 100 Q306 85 296 70" fill="none" stroke="#5b7fd1" stroke-width="5" stroke-linecap="round"/>
+</svg>

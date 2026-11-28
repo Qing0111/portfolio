@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>林小禾｜插畫・品牌設計</title>
+  <meta name="description" content="插畫與品牌設計師林小禾的作品集，歡迎洽談插畫、品牌識別與網頁視覺合作。">
+  <style>
+    :root {
+      --blue: #24408e;
+      --blue-mid: #5b7fd1;
+      --blue-soft: #e6eefb;
+      --cream: #faf6ec;
+      --cream-dark: #f1ead8;
+      --text: #1d2a4d;
+      --muted: #4f5b7a;
+      --radius: 14px;
+      --max: 1080px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+      font-size: 19px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--cream);
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: var(--blue); }
+
+    :focus-visible { outline: 3px solid var(--blue-mid); outline-offset: 3px; }
+
+    .container { width: min(100% - 48px, var(--max)); margin-inline: auto; }
+
+    section { padding: 88px 0; }
+
+    h2 {
+      font-size: 2rem;
+      color: var(--blue);
+      margin: 0 0 28px;
+      letter-spacing: .04em;
+    }
+
+    /* ---------- 導覽列 ---------- */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(250, 246, 236, .95);
+      border-bottom: 2px solid var(--blue);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 16px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .logo-mark {
+      width: 34px;
+      height: 34px;
+      border: 3px solid var(--blue);
+      border-radius: 50%;
+    }
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-weight: 500;
+      padding: 6px 2px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover { border-bottom-color: var(--blue); }
+
+    /* ---------- 首頁主視覺 ---------- */
+    .hero { padding: 96px 0; }
+    .hero .container {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.4rem);
+      line-height: 1.3;
+      margin: 0 0 12px;
+      color: var(--blue);
+    }
+    .hero .role {
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--blue-mid);
+      margin: 0 0 20px;
+    }
+    .hero .intro { color: var(--muted); margin: 0 0 36px; max-width: 32em; }
+    .hero-avatar { justify-self: center; width: min(100%, 300px); }
+
+    .btn {
+      display: inline-block;
+      font: inherit;
+      font-weight: 700;
+      color: var(--cream);
+      background: var(--blue);
+      border: 2px solid var(--blue);
+      border-radius: 999px;
+      padding: 12px 32px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .btn:hover { background: var(--cream); color: var(--blue); }
+
+    /* ---------- 作品 ---------- */
+    .works { background: #fff; border-block: 2px solid var(--blue-soft); }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      font: inherit;
+      font-size: 1rem;
+      color: var(--blue);
+      background: transparent;
+      border: 2px solid var(--blue);
+      border-radius: 999px;
+      padding: 6px 22px;
+      cursor: pointer;
+      transition: background .2s, color .2s;
+    }
+    .filter-btn:hover { background: var(--blue-soft); }
+    .filter-btn[aria-pressed="true"] { background: var(--blue); color: var(--cream); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .card {
+      background: var(--cream);
+      border: 2px solid var(--blue);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .card[hidden] { display: none; }
+    .card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-bottom: 2px solid var(--blue);
+    }
+    .card-body { padding: 16px 20px 20px; }
+    .card h3 { font-size: 1.15rem; margin: 0 0 4px; color: var(--blue); }
+    .card p { margin: 0; font-size: .95rem; color: var(--muted); }
+    .tag {
+      display: inline-block;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--blue);
+      background: var(--blue-soft);
+      border-radius: 999px;
+      padding: 0 12px;
+      margin-bottom: 8px;
+    }
+
+    /* ---------- 關於我 ---------- */
+    .about .container {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .about p { margin: 0 0 18px; }
+    .about-box {
+      background: var(--blue-soft);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+    }
+    .about-box h3 { margin: 0 0 12px; font-size: 1.15rem; color: var(--blue); }
+    .about-box ul { margin: 0 0 20px; padding-left: 1.2em; }
+    .about-box ul:last-child { margin-bottom: 0; }
+
+    /* ---------- 聯絡我 ---------- */
+    .contact { background: var(--blue); color: var(--cream); }
+    .contact h2 { color: var(--cream); }
+    .contact .lead { margin: -12px 0 32px; }
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field-full { grid-column: 1 / -1; }
+    .field label { font-weight: 500; }
+    .field input,
+    .field textarea {
+      font: inherit;
+      color: var(--text);
+      background: var(--cream);
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 12px 16px;
+    }
+    .field textarea { min-height: 160px; resize: vertical; }
+    .field input:focus,
+    .field textarea:focus { outline: none; border-color: #f6d77a; }
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .contact .btn { background: var(--cream); color: var(--blue); border-color: var(--cream); }
+    .contact .btn:hover { background: transparent; color: var(--cream); }
+    .form-status { margin: 0; min-height: 1.75em; }
+
+    .site-footer {
+      text-align: center;
+      padding: 28px 0;
+      font-size: .9rem;
+      color: var(--muted);
+    }
+
+    /* ---------- 手機版：一欄 ---------- */
+    @media (max-width: 760px) {
+      body { font-size: 18px; }
+      section, .hero { padding: 64px 0; }
+      .container { width: min(100% - 36px, var(--max)); }
+      .nav { flex-direction: column; justify-content: center; padding: 12px 0; gap: 4px; }
+      .nav-links { gap: 28px; }
+      html { scroll-padding-top: 120px; }
+      .hero .container,
+      .about .container,
+      .grid,
+      .form { grid-template-columns: 1fr; }
+      .hero-avatar { order: -1; width: 180px; }
+      .hero .container { text-align: center; gap: 28px; }
+      .hero .intro { margin-inline: auto; }
+      .form-actions { justify-content: stretch; }
+      .form-actions .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="container nav" aria-label="主選單">
+      <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"></span>小禾</a>
+      <ul class="nav-links">
+        <li><a href="#works">作品</a></li>
+        <li><a href="#about">關於</a></li>
+        <li><a href="#contact">聯絡</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- 主視覺 -->
+    <section class="hero">
+      <div class="container">
+        <div>
+          <h1>嗨，我是林小禾</h1>
+          <p class="role">插畫・品牌設計</p>
+          <p class="intro">用溫暖的手繪線條與清楚的視覺系統，幫小店、品牌與出版品說出自己的故事。從一張插畫到一整套品牌識別，都歡迎和我聊聊。</p>
+          <a class="btn" href="#works">看我的作品</a>
+        </div>
+        <img class="hero-avatar" src="img/avatar.svg" alt="林小禾的笑臉頭像插圖" width="300" height="300">
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section class="works" id="works">
+      <div class="container">
+        <h2>作品</h2>
+        <div class="filters" role="group" aria-label="依類別篩選作品">
+          <button class="filter-btn" type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter-btn" type="button" data-filter="illustration" aria-pressed="false">插畫</button>
+          <button class="filter-btn" type="button" data-filter="brand" aria-pressed="false">品牌</button>
+          <button class="filter-btn" type="button" data-filter="web" aria-pressed="false">網頁</button>
+        </div>
+
+        <ul class="grid" aria-live="polite">
+          <li class="card" data-category="illustration">
+            <img src="img/illustration-forest.svg" alt="森林與山丘的風景插畫" width="400" height="300" loading="lazy">
+            <div class="card-body">
+              <span class="tag">插畫</span>
+              <h3>森林裡的午後</h3>
+              <p>繪本內頁插畫</p>
+            </div>
+          </li>
+          <li class="card" data-category="brand">
+            <img src="img/brand-bakery.svg" alt="麥田烘焙坊的麥穗圓形標誌" width="400" height="300" loading="lazy">
+            <div class="card-body">
+              <span class="tag">品牌</span>
+              <h3>麥田烘焙坊</h3>
+              <p>品牌識別・Logo 設計</p>
+            </div>
+          </li>
+          <li class="card" data-category="web">
+            <img src="img/web-bookstore.svg" alt="小島書店官網首頁畫面" width="400" height="300" loading="lazy">
+            <div class="card-body">
+              <span class="tag">網頁</span>
+              <h3>小島書店官網</h3>
+              <p>網站視覺設計</p>
+            </div>
+          </li>
+          <li class="card" data-category="illustration">
+            <img src="img/illustration-cat.svg" alt="窗邊打盹的藍色貓咪插畫" width="400" height="300" loading="lazy">
+            <div class="card-body">
+              <span class="tag">插畫</span>
+              <h3>窗邊的貓</h3>
+              <p>雜誌專欄插畫</p>
+            </div>
+          </li>
+          <li class="card" data-category="brand">
+            <img src="img/brand-tea.svg" alt="山嵐茶飲的茶葉罐與杯子包裝" width="400" height="300" loading="lazy">
+            <div class="card-body">
+              <span class="tag">品牌</span>
+              <h3>山嵐茶飲</h3>
+              <p>包裝與杯身設計</p>
+            </div>
+          </li>
+          <li class="card" data-category="web">
+            <img src="img/web-yoga.svg" alt="晨光瑜珈手機版預約頁面" width="400" height="300" loading="lazy">
+            <div class="card-body">
+              <span class="tag">網頁</span>
+              <h3>晨光瑜珈預約頁</h3>
+              <p>手機版介面設計</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 關於我 -->
+    <section class="about" id="about">
+      <div class="container">
+        <div>
+          <h2>關於我</h2>
+          <p>我是林小禾，一位住在台灣的插畫與品牌設計師。喜歡觀察日常裡的小細節，把它們畫成溫柔、好記的圖像。</p>
+          <p>合作時，我會先花時間了解你的品牌個性與想傳達的感覺，再一起把它變成插畫、Logo、包裝或網頁視覺，讓每一個接觸點都有一致的溫度。</p>
+          <a class="btn" href="#contact">和我聊聊你的案子</a>
+        </div>
+        <aside class="about-box">
+          <h3>我可以幫你</h3>
+          <ul>
+            <li>書籍、雜誌、繪本插畫</li>
+            <li>品牌識別與 Logo 設計</li>
+            <li>商品包裝與周邊設計</li>
+            <li>網站與社群視覺</li>
+          </ul>
+          <h3>合作流程</h3>
+          <ul>
+            <li>需求訪談 → 提案草圖</li>
+            <li>修改確認 → 完稿交付</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 聯絡我 -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <h2>聯絡我</h2>
+        <p class="lead">有合作想法嗎？留下訊息，送出後會開啟你的郵件程式寄到我的信箱。</p>
+        <form class="form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">名字</label>
+            <input id="name" name="name" type="text" placeholder="名字" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Email" autocomplete="email" required>
+          </div>
+          <div class="field field-full">
+            <label for="message">想說的話</label>
+            <textarea id="message" name="message" placeholder="想說的話…" required></textarea>
+          </div>
+          <div class="form-actions">
+            <p class="form-status" id="form-status" role="status"></p>
+            <button class="btn" type="submit">送出</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> 林小禾 Lin Xiao-He</p>
+  </footer>
+
+  <script>
+    // ★ 改成你的收件信箱
+    const MY_EMAIL = 'your-name@example.com';
+
+    // 作品篩選：點了只顯示那一類
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.card');
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        filterButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+        cards.forEach((card) => {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        });
+      });
+    });
+
+    // 聯絡表單：寄到我的信箱（開啟訪客的郵件程式）
+    const form = document.getElementById('contact-form');
+    const status = document.getElementById('form-status');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const fields = form.elements;
+      const name = fields['name'].value.trim();
+      const email = fields['email'].value.trim();
+      const message = fields['message'].value.trim();
+
+      if (!name || !email || !message) {
+        status.textContent = '請把名字、Email 和想說的話都填上喔。';
+        return;
+      }
+      if (!fields['email'].checkValidity()) {
+        status.textContent = 'Email 格式好像不太對，再檢查一下。';
+        fields['email'].focus();
+        return;
+      }
+
+      const subject = `作品集網站來信：${name}`;
+      const body = `名字：${name}\nEmail：${email}\n\n${message}`;
+      window.location.href =
+        `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = '已開啟郵件程式，按下寄出就完成囉！';
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

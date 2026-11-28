@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="森林插畫：太陽、山與三棵樹">
+  <rect width="400" height="300" fill="#e6eefb"/>
+  <circle cx="300" cy="80" r="36" fill="#f6d77a"/>
+  <path d="M0 210 L110 110 L200 190 L280 130 L400 220 L400 300 L0 300 Z" fill="#9fb6e6"/>
+  <rect y="230" width="400" height="70" fill="#5b7fd1"/>
+  <g fill="#24408e">
+    <path d="M80 240 L110 160 L140 240 Z"/>
+    <path d="M150 250 L190 140 L230 250 Z"/>
+    <path d="M250 245 L275 180 L300 245 Z"/>
+  </g>
+  <g fill="#7a5a3a">
+    <rect x="106" y="238" width="8" height="18"/>
+    <rect x="186" y="248" width="8" height="20"/>
+    <rect x="271" y="243" width="8" height="16"/>
+  </g>
+</svg>
