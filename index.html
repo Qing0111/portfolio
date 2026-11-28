@@ -206,7 +206,38 @@
   .cat-brand { background: var(--tomato); color: var(--paper) !important; }
   .cat-web { background: var(--blue-soft); }
   .card p { margin: 4px 0 0; font-size: 1rem; color: #3b4f8f; }
+  .card-frame { cursor: zoom-in; }
+  .card-more { display: none; }
   .empty { display: none; }
+
+  /* ---------- 作品大圖彈窗 ---------- */
+  body.modal-open { overflow: hidden; }
+  .lightbox {
+    width: min(980px, 100% - 32px); max-width: none; max-height: calc(100% - 32px);
+    padding: 0; overflow: auto;
+    color: var(--blue); background: var(--paper);
+    border: 4px solid var(--ink); border-radius: var(--wobble-sm);
+    box-shadow: 12px 12px 0 var(--ink);
+  }
+  .lightbox[open] { animation: lb-in .25s ease both; }
+  @keyframes lb-in { from { opacity: 0; transform: translateY(18px) scale(.96); } }
+  .lightbox::backdrop { background: rgba(27, 27, 27, .6); backdrop-filter: blur(3px); }
+  .lb-inner { display: grid; grid-template-columns: 1.4fr 1fr; }
+  .lb-img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-right: 4px solid var(--ink); background: var(--cream); }
+  .lb-body { padding: 36px 32px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .lb-body .cat { align-self: flex-start; font-size: .85rem; font-weight: 700; padding: .05em .7em; border-radius: 999px; color: var(--ink); }
+  .lb-title { font-family: var(--serif); font-weight: 900; font-size: 1.7rem; line-height: 1.35; margin: 0; }
+  .lb-lead { margin: 0; font-weight: 700; }
+  .lb-desc { margin: 0; font-size: 1rem; color: #3b4f8f; }
+  .lb-close {
+    position: absolute; top: 12px; right: 12px; z-index: 1;
+    width: 2.4em; height: 2.4em; display: grid; place-items: center;
+    font: inherit; font-weight: 900; font-size: 1rem; line-height: 1; cursor: pointer;
+    color: var(--ink); background: var(--yellow);
+    border: 3px solid var(--ink); border-radius: 50%;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .lb-close:hover { background: var(--tomato); color: var(--paper); }
 
   /* ---------- 關於我 ---------- */
   .about {
@@ -281,6 +312,9 @@
     .hero .wrap { grid-template-columns: 1fr; gap: 16px; }
     .hero-art { order: -1; max-width: 300px; }
     .grid, .services { grid-template-columns: 1fr; }
+    .lb-inner { grid-template-columns: 1fr; }
+    .lb-img { height: auto; border-right: none; border-bottom: 4px solid var(--ink); }
+    .lb-body { padding: 24px 22px 26px; }
     .about-head { grid-template-columns: 1fr; }
     .about-text { grid-column: auto; }
     .form { grid-template-columns: 1fr; padding: 24px; box-shadow: 6px 6px 0 var(--blue); }
@@ -379,31 +413,37 @@
           <div class="card-frame"><span class="num">01</span><img src="img/forest-picnic.svg" alt="森林野餐繪本插畫：藍色山丘、黃色太陽與紅格子野餐墊" loading="lazy"></div>
           <div class="card-info"><h3>森林野餐｜繪本插畫</h3><span class="cat cat-illust">插畫</span></div>
           <p>兒童繪本內頁與封面，32 頁全彩。</p>
+          <div class="card-more">為出版社繪製的兒童繪本，講一群森林小動物準備野餐的一天。用藍、黃、紅三色為主調，筆觸保留手繪的抖動感，讓小讀者覺得畫面親切、好親近。負責角色設定、分鏡到完稿。</div>
         </article>
         <article class="card" data-cat="web">
           <div class="card-frame"><span class="num">02</span><img src="img/bakery-web.svg" alt="麵包店網站首頁視覺，主圖為可頌" loading="lazy"></div>
           <div class="card-info"><h3>巷口麵包店｜品牌網站</h3><span class="cat cat-web">網頁</span></div>
           <p>首頁主視覺、插圖與版面設計。</p>
+          <div class="card-more">替社區老麵包店重新設計官網。以手繪可頌作為首頁主圖，搭配溫暖的奶油色底與大字標題，讓熟客一眼認出、新客也想走進店裡。包含首頁、菜單頁與店家介紹頁的視覺。</div>
         </article>
         <article class="card" data-cat="brand">
           <div class="card-frame"><span class="num">03</span><img src="img/tea-brand.svg" alt="茶飲品牌識別：葉片標誌與品牌色票" loading="lazy"></div>
           <div class="card-info"><h3>葉日茶室｜品牌識別</h3><span class="cat cat-brand">品牌</span></div>
           <p>Logo、色彩系統與品牌規範手冊。</p>
+          <div class="card-more">新開的茶飲店從零開始的品牌識別。以一片葉子延伸出標誌，搭配沉穩的綠與米白色票，並整理成品牌規範手冊，讓杯身、菜單和招牌都能維持一致的樣子。</div>
         </article>
         <article class="card" data-cat="illust">
           <div class="card-frame"><span class="num">04</span><img src="img/city-cat.svg" alt="夜晚城市屋頂上的貓咪插畫" loading="lazy"></div>
           <div class="card-info"><h3>屋頂上的貓｜月曆插畫</h3><span class="cat cat-illust">插畫</span></div>
           <p>12 個月份的城市夜景系列插畫。</p>
+          <div class="card-more">以「夜晚屋頂上的貓」為主題的 12 個月月曆插畫。每個月份對應一個城市角落與季節變化，用深藍夜色襯托暖黃燈光，營造安靜又有點調皮的氛圍。</div>
         </article>
         <article class="card" data-cat="web">
           <div class="card-frame"><span class="num">05</span><img src="img/music-fest-web.svg" alt="音樂祭活動頁手機版畫面，紅色太陽放射主視覺" loading="lazy"></div>
           <div class="card-info"><h3>夏日音樂祭｜活動頁</h3><span class="cat cat-web">網頁</span></div>
           <p>活動主視覺延伸成手機版售票頁。</p>
+          <div class="card-more">夏日音樂祭的主視覺延伸專案。把放射狀的紅色太陽做成可以在手機上滑動的售票活動頁，兼顧節目資訊的清楚度與活動的熱鬧感。</div>
         </article>
         <article class="card" data-cat="brand">
           <div class="card-frame"><span class="num">06</span><img src="img/coffee-package.svg" alt="藍色咖啡豆包裝袋設計，中央有紅色咖啡豆標誌" loading="lazy"></div>
           <div class="card-info"><h3>慢慢烘豆｜包裝設計</h3><span class="cat cat-brand">品牌</span></div>
           <p>咖啡豆包裝、貼紙與禮盒。</p>
+          <div class="card-more">小型咖啡烘焙坊的包裝設計。藍色袋身搭配中央紅色咖啡豆標誌，在貨架上很顯眼；同系列延伸出口味貼紙與節日禮盒，方便店家依產品替換。</div>
         </article>
       </div>
     </div>
@@ -462,6 +502,19 @@
   </div>
 </footer>
 
+<dialog class="lightbox" id="lightbox" aria-labelledby="lbTitle">
+  <button class="lb-close" type="button" aria-label="關閉">✕</button>
+  <div class="lb-inner">
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <div class="lb-body">
+      <span class="cat" id="lbCat"></span>
+      <h3 class="lb-title" id="lbTitle"></h3>
+      <p class="lb-lead" id="lbLead"></p>
+      <p class="lb-desc" id="lbDesc"></p>
+    </div>
+  </div>
+</dialog>
+
 <script>
   // ★ 改成你自己的信箱：表單送出時會開啟郵件程式，寄到這個地址
   const MY_EMAIL = 'hello@example.com';
@@ -491,6 +544,50 @@
       });
       count.textContent = String(shown).padStart(2, '0');
     });
+  });
+
+  // ---- 作品大圖：點卡片打開，按旁邊、✕ 或 Esc 關掉 ----
+  const lb = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lbImg');
+  const lbCat = document.getElementById('lbCat');
+  const lbTitle = document.getElementById('lbTitle');
+  const lbLead = document.getElementById('lbLead');
+  const lbDesc = document.getElementById('lbDesc');
+  let lastFocus = null;
+
+  function openWork(card) {
+    const img = card.querySelector('img');
+    const cat = card.querySelector('.cat');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCat.textContent = cat.textContent;
+    lbCat.className = cat.className;
+    lbTitle.textContent = card.querySelector('h3').textContent;
+    lbLead.textContent = card.querySelector('p').textContent;
+    lbDesc.textContent = card.querySelector('.card-more')?.textContent || '';
+    lastFocus = document.activeElement;
+    lb.showModal();
+    document.body.classList.add('modal-open');
+  }
+
+  cards.forEach(card => {
+    const frame = card.querySelector('.card-frame');
+    frame.tabIndex = 0;
+    frame.setAttribute('role', 'button');
+    frame.setAttribute('aria-label', '查看大圖：' + card.querySelector('h3').textContent);
+    frame.addEventListener('click', () => openWork(card));
+    frame.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openWork(card); }
+    });
+  });
+
+  // 點到彈窗外的暗色背景就關掉
+  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+  lb.querySelector('.lb-close').addEventListener('click', () => lb.close());
+  // Esc 由 <dialog> 內建處理；不管怎麼關，都在這裡收尾
+  lb.addEventListener('close', () => {
+    document.body.classList.remove('modal-open');
+    if (lastFocus) lastFocus.focus();
   });
 
   // ---- 聯絡表單：寄到我的信箱 ----
