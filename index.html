@@ -305,6 +305,7 @@
   .field textarea { resize: vertical; min-height: 7em; border: 3px solid var(--blue); border-radius: var(--wobble-sm); padding: .6em .8em; }
   .field input:focus, .field textarea:focus { outline: none; border-color: var(--tomato); background: rgba(246, 201, 69, .12); }
   .form-foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .honey { display: none; }
   .form-msg { margin: 0; font-weight: 700; font-size: 1rem; color: var(--tomato); min-height: 1.5em; }
   .btn-send { background: var(--tomato); color: var(--paper); border-color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
   .btn-send:hover { background: var(--yellow); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); }
@@ -487,7 +488,7 @@
     <div class="wrap">
       <div>
         <h2 class="section-title">聯絡我</h2>
-        <p class="contact-lead">有想法、有預算、或只是有個模糊的念頭都可以<span class="hl">先聊聊</span>。通常 2 個工作天內回覆。</p>
+        <p class="contact-lead">有想法、有預算、或只是有個模糊的念頭都可以<span class="hl">先聊聊</span>。直接在這裡填好表單送出，訊息就會寄到我的信箱，通常 2 個工作天內回覆。</p>
       </div>
       <form class="form" id="contactForm" novalidate>
         <div class="field">
@@ -502,6 +503,8 @@
           <label for="f-msg">想說的話</label>
           <textarea id="f-msg" name="message" placeholder="想做什麼、大概的時程與預算……" required></textarea>
         </div>
+        <!-- 防垃圾訊息欄位：真人看不到，機器人填了就會被擋 -->
+        <input class="honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-foot">
           <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
           <button class="btn btn-send" type="submit">送出 <span aria-hidden="true">→</span></button>
@@ -533,9 +536,6 @@
 
 <script src="js/logic.js"></script>
 <script>
-  // ★ 改成你自己的信箱：表單送出時會開啟郵件程式，寄到這個地址
-  const MY_EMAIL = 'hello@example.com';
-
   document.getElementById('year').textContent = new Date().getFullYear();
 
   // ---- 作品篩選：點了只顯示那一類 ----
@@ -613,11 +613,13 @@
     if (lastFocus) lastFocus.focus();
   });
 
-  // ---- 聯絡表單：寄到我的信箱 ----
+  // ---- 聯絡表單：透過 FormSubmit 寄到我的信箱（網址用代碼，不寫出信箱）----
+  const FORM_ENDPOINT = 'https://formsubmit.co/ajax/595672ee021451f6faf8cbf9119e4461';
   const form = document.getElementById('contactForm');
   const msg = document.getElementById('formMsg');
+  const sendBtn = form.querySelector('.btn-send');
 
-  form.addEventListener('submit', e => {
+  form.addEventListener('submit', async e => {
     e.preventDefault();
     const f = form.elements;
     const name = f.name.value.trim();
@@ -632,10 +634,29 @@
       return;
     }
 
-    const subject = `【接案詢問】來自 ${name}`;
-    const body = `名字：${name}\nEmail：${email}\n\n${message}`;
-    window.location.href = `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    msg.textContent = '已開啟你的郵件程式，按下寄出就完成了 ✓';
+    sendBtn.disabled = true;
+    msg.textContent = '傳送中……';
+    try {
+      const res = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          name,
+          email,
+          message,
+          _subject: '作品集網站有新訊息',
+          _honey: f._honey.value // 防垃圾訊息：真人看不到這欄，有填就會被 FormSubmit 擋掉
+        })
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || String(data.success) !== 'true') throw new Error('send failed');
+      msg.textContent = '謝謝，訊息已送出！';
+      form.reset();
+    } catch (err) {
+      msg.textContent = '送出失敗，請稍後再試';
+    } finally {
+      sendBtn.disabled = false;
+    }
   });
 </script>
 </body>
