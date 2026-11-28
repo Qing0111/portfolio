@@ -264,7 +264,7 @@
     }
     .contact .btn { background: var(--cream); color: var(--blue); border-color: var(--cream); }
     .contact .btn:hover { background: transparent; color: var(--cream); }
-    .form-status { margin: 0; min-height: 1.75em; }
+    .form-status { margin: 20px 0 0; min-height: 1.75em; }
 
     .site-footer {
       text-align: center;
@@ -413,7 +413,7 @@
     <section class="contact" id="contact">
       <div class="container">
         <h2>聯絡我</h2>
-        <p class="lead">有合作想法嗎？留下訊息，送出後會開啟你的郵件程式寄到我的信箱。</p>
+        <p class="lead">有合作想法嗎？留下訊息，按下送出就會直接寄給我，我會盡快回覆你。</p>
         <form class="form" id="contact-form" novalidate>
           <div class="field">
             <label for="name">名字</label>
@@ -427,11 +427,13 @@
             <label for="message">想說的話</label>
             <textarea id="message" name="message" placeholder="想說的話…" required></textarea>
           </div>
+          <!-- 防垃圾訊息：真人看不到這格，機器人填了就會被 FormSubmit 擋掉 -->
+          <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-actions">
-            <p class="form-status" id="form-status" role="status"></p>
             <button class="btn" type="submit">送出</button>
           </div>
         </form>
+        <p class="form-status" id="form-status" role="status"></p>
       </div>
     </section>
   </main>
@@ -442,8 +444,8 @@
 
   <script src="js/logic.js"></script>
   <script>
-    // ★ 改成你的收件信箱
-    const MY_EMAIL = 'your-name@example.com';
+    // FormSubmit 的表單代碼（用代碼代替信箱，網頁上不會出現 Email）
+    const FORM_ENDPOINT = 'https://formsubmit.co/ajax/595672ee021451f6faf8cbf9119e4461';
 
     // 作品篩選：點了只顯示那一類（篩選邏輯在 js/logic.js 的 filter_works）
     const filterButtons = document.querySelectorAll('.filter-btn');
@@ -463,11 +465,11 @@
       });
     });
 
-    // 聯絡表單：寄到我的信箱（開啟訪客的郵件程式）
+    // 聯絡表單：用 FormSubmit 直接寄到我的信箱，不跳頁
     const form = document.getElementById('contact-form');
     const status = document.getElementById('form-status');
 
-    form.addEventListener('submit', (event) => {
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
       const fields = form.elements;
       const name = fields['name'].value.trim();
@@ -486,11 +488,30 @@
         return;
       }
 
-      const subject = `作品集網站來信：${name}`;
-      const body = `名字：${name}\nEmail：${email}\n\n${message}`;
-      window.location.href =
-        `mailto:${MY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-      status.textContent = '已開啟郵件程式，按下寄出就完成囉！';
+      const button = form.querySelector('button[type="submit"]');
+      button.disabled = true;
+      status.textContent = '傳送中…';
+      try {
+        const response = await fetch(FORM_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name,
+            email,
+            message,
+            _subject: '作品集網站有新訊息',
+            _honey: fields['_honey'].value,
+          }),
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) !== 'true') throw new Error('send failed');
+        form.reset();
+        status.textContent = '謝謝，訊息已送出！';
+      } catch (error) {
+        status.textContent = '送出失敗，請稍後再試';
+      } finally {
+        button.disabled = false;
+      }
     });
 
     document.getElementById('year').textContent = new Date().getFullYear();
